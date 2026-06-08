@@ -8,6 +8,7 @@ import Customers from "./pages/Customers";
 import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
 import NotFound from "./pages/NotFound";
+import Note from "./pages/Notes";
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
           <Route path="/customers" element={<Customers />} />
           <Route path="/products" element={<Products />} />
           <Route path="/products/:id" element={<ProductDetail />} />
+          <Route path="/note" element={<Note />} />
           {/* <Route path="/customers/:id" element={<CustomerDetail />} /> */}
 
           <Route path="/error-400" element={
