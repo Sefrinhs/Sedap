@@ -1,0 +1,72 @@
+/* Styling untuk keseluruhan halaman */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #020617); /* dark futuristic */
+    color: #e2e8f0;
+    margin: 0;
+    padding: 20px;
+}
+
+
+/* Container utama */
+.card {
+    max-width: 600px;
+    margin: 20px auto;
+    background: rgba(15, 23, 42, 0.8); /* semi transparan */
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+}
+
+
+/* Header utama */
+h1 {
+    color: #22d3ee; /* neon cyan */
+    text-align: center;
+    text-shadow: 0 0 8px rgba(34, 211, 238, 0.8);
+}
+
+
+/* Paragraf */
+p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #cbd5f5;
+}
+
+
+/* Garis pemisah */
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #22d3ee, transparent);
+    margin: 15px 0;
+}
+
+
+/* Greeting */
+small {
+    display: block;
+    font-style: italic;
+    text-align: center;
+    color: #94a3b8;
+    margin-top: 5px;
+}
+
+
+/* Efek hover biar makin tech */
+.card:hover {
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.5);
+    transition: 0.3s;
+}
+
+
+img {
+    width: 100%;          /* full mengikuti card */
+    max-height: 300px;    /* batasi tinggi biar nggak kepanjangan */
+    object-fit: cover;    /* biar proporsional & tetap penuh */
+    border-radius: 10px;
+    margin-top: 10px;
+}
