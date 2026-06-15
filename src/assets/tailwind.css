@@ -2,17 +2,17 @@
 
 @font-face {
     font-family: 'Barlow';
-    src: url('/public/fonts/Barlow-Regular.ttf');
+    src: url('/fonts/Barlow-Regular.ttf');
 }
 
 @font-face {
     font-family: 'Poppins';
-    src: url('/public/fonts/Poppins-Regular.ttf');
+    src: url('/fonts/Poppins-Regular.ttf');
 }
 
 @font-face {
     font-family: 'Poppins-ExtraBold';
-    src: url('/public/fonts/Poppins-ExtraBold.ttf');
+    src: url('/fonts/Poppins-ExtraBold.ttf');
 }
 
 @theme {
@@ -21,12 +21,15 @@
     --font-poppins-extrabold: "Poppins-ExtraBold", sans-serif;
 
     --color-latar: #f3f4f6;
-    --color-teks: #374151; 
+    --color-teks: #374151;
     --color-teks-samping: #6b7280;
-    --color-garis: #e5e7eb; 
-    --color-hijau: #00B074; 
-    --color-merah: #ef4444; 
+    --color-garis: #e5e7eb;
+    --color-hijau: #00B074;
+    --color-merah: #ef4444;
     --color-biru: #3b82f6;
-    --color-kuning: #f59e0b; 
+    --color-kuning: #f59e0b;
 }
 
+@plugin "daisyui" {
+    themes: light --default, dark --prefersdark, cupcake, sunset;;
+}

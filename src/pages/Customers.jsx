@@ -37,7 +37,7 @@ export default function Customers() {
           </thead>
 
           {/* BODY */}
-          <tbody>
+          <tbody>   
             {customers.map((c, index) => (
               <tr 
                 key={c.id} 
@@ -66,6 +66,7 @@ export default function Customers() {
                 </td>
               </tr>
             ))}
+            
           </tbody>
 
         </table>
