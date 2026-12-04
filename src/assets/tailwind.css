@@ -1,35 +1,47 @@
 @import "tailwindcss";
 
 @font-face {
-    font-family: 'Barlow';
-    src: url('/fonts/Barlow-Regular.ttf');
+  font-family: "Barlow";
+  src: url("/fonts/Barlow-Regular.ttf");
 }
 
 @font-face {
-    font-family: 'Poppins';
-    src: url('/fonts/Poppins-Regular.ttf');
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-Regular.ttf");
 }
 
 @font-face {
-    font-family: 'Poppins-ExtraBold';
-    src: url('/fonts/Poppins-ExtraBold.ttf');
+  font-family: "Poppins-ExtraBold";
+  src: url("/fonts/Poppins-ExtraBold.ttf");
 }
 
 @theme {
-    --font-barlow: "Barlow", sans-serif;
-    --font-poppins: "Poppins", sans-serif;
-    --font-poppins-extrabold: "Poppins-ExtraBold", sans-serif;
+  --font-barlow: "Barlow", sans-serif;
+  --font-poppins: "Poppins", sans-serif;
+  --font-poppins-extrabold: "Poppins-ExtraBold", sans-serif;
 
-    --color-latar: #f3f4f6;
-    --color-teks: #374151;
-    --color-teks-samping: #6b7280;
-    --color-garis: #e5e7eb;
-    --color-hijau: #00B074;
-    --color-merah: #ef4444;
-    --color-biru: #3b82f6;
-    --color-kuning: #f59e0b;
+  /* Palet utama Sedap (hijau) */
+  --color-hijau-tua: #064e3b;
+  --color-hijau: #00b074;
+  --color-hijau-muda: #b7e4c7;
+  --color-krem: #fcf9ec;
+
+  /* Alias semantik */
+  --color-latar: #fcf9ec;
+  --color-teks: #064e3b;
 }
 
 @plugin "daisyui" {
-    themes: light --default, dark --prefersdark, cupcake, sunset;;
+  themes: light --default;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--color-krem);
+  color: var(--color-hijau-tua);
+}
+
+::selection {
+  background-color: var(--color-hijau-muda);
+  color: var(--color-hijau-tua);
 }

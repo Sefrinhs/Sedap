@@ -1,4 +1,5 @@
-import { Routes, Route } from "react-router-dom";
+import { useState } from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Sidebar from "./layouts/Sidebar";
 import Header from "./layouts/Header";
 
@@ -7,45 +8,40 @@ import Orders from "./pages/Orders";
 import Customers from "./pages/Customers";
 import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
+import Notes from "./pages/Notes";
 import NotFound from "./pages/NotFound";
-import Note from "./pages/Notes";
 
-function App() {
+export default function App() {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   return (
-    <div className="flex min-h-screen bg-gray-100">
-      <Sidebar />
-      <div className="flex-1 p-4">
-        <Header />
+    <div className="flex min-h-screen bg-latar text-teks">
+      <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-        <Routes>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/orders" element={<Orders />} />
-          <Route path="/customers" element={<Customers />} />
-          <Route path="/products" element={<Products />} />
-          <Route path="/products/:id" element={<ProductDetail />} />
-          <Route path="/note" element={<Note />} />
-          {/* <Route path="/customers/:id" element={<CustomerDetail />} /> */}
+      <div className="flex-1 flex flex-col min-w-0">
+        <Header onOpenSidebar={() => setSidebarOpen(true)} />
 
-          <Route path="/error-400" element={
-              <NotFound code="400" message="Bad Request" />
-            } />
-            <Route path="/error-401" element={
-              <NotFound code="401" message="Unauthorized" />
-            } />
-            <Route path="/error-403" element={
-              <NotFound code="403" message="Forbidden" />
-            } />
-
-            {/* DEFAULT 404 */}
-            <Route path="*" element={
-              <NotFound code="404" message="Page Not Found" />
-            } />
-
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <main className="flex-1 px-4 pb-8 pt-2 sm:px-6 lg:px-8">
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/orders" element={<Orders />} />
+            <Route path="/customers" element={<Customers />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/products/:id" element={<ProductDetail />} />
+            <Route path="/notes" element={<Notes />} />
+            <Route path="/note" element={<Navigate to="/notes" replace />} />
+            <Route
+              path="*"
+              element={
+                <NotFound
+                  code="404"
+                  message="Halaman yang Anda cari tidak ditemukan di sistem Sedap."
+                />
+              }
+            />
+          </Routes>
+        </main>
       </div>
     </div>
   );
 }
-
-export default App;

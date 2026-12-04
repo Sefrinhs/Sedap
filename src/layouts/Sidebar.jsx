@@ -1,124 +1,167 @@
 import { BiFoodMenu } from "react-icons/bi";
-import { MdDashboard } from "react-icons/md";
-import { NavLink } from "react-router-dom";
-import { AiOutlineUser } from "react-icons/ai";
-import { AiOutlineUnorderedList } from "react-icons/ai";
-export default function Sidebar() {
+import { MdDashboard, MdOutlineStickyNote2 } from "react-icons/md";
+import { AiOutlineUser, AiOutlineUnorderedList, AiOutlinePlus, AiOutlineClose } from "react-icons/ai";
+import { NavLink, useNavigate } from "react-router-dom";
+import { useRestaurant } from "../context/RestaurantContext";
+
+export default function Sidebar({ isOpen, onClose }) {
+  const navigate = useNavigate();
+  const { orders, notes, menus } = useRestaurant();
+
+  const activeOrdersCount = orders.filter(
+    (o) => o.status === "Pending" || o.status === "Cooking"
+  ).length;
+  const urgentNotesCount = notes.filter((n) => n.priority === "Penting").length;
+  const outOfStockCount = menus.filter((m) => !m.isAvailable || m.stock <= 0).length;
+
   const menuClass = ({ isActive }) =>
-    `flex cursor-pointer items-center rounded-xl p-4 space-x-2
-        ${
-          isActive
-            ? "text-hijau bg-green-200 font-extrabold"
-            : "text-gray-600 hover:text-hijau hover:bg-green-200 hover:font-extrabold"
-        }`;
+    `flex items-center justify-between rounded-xl px-4 py-3.5 text-sm font-medium transition-all duration-200 ${
+      isActive
+        ? "bg-hijau-muda/20 text-hijau font-bold shadow-xs border border-hijau-muda"
+        : "text-hijau-tua/70 hover:bg-krem hover:text-hijau"
+    }`;
+
+  const handleQuickAddMenu = () => {
+    onClose?.();
+    navigate("/products?action=add");
+  };
+
   return (
-    <div
-      id="sidebar"
-      className="flex min-h-screen w-90 flex-col bg-white p-10 shadow-lg"
-    >
-      {/* Logo */}
-      <div id="sidebar-logo" className="flex flex-col">
-        <span
-          id="logo-title"
-          className="font-poppins-extrabold text-[48px] text-gray-900"
-        >
-          Sedap{" "}
-          <b id="logo-dot" className="text-hijau">
-            .
-          </b>
-        </span>
-        <span id="logo-subtitle" className="font-semibold text-gray-400">
-          Modern Admin Dashboard
-        </span>
-      </div>
-
-      {/* List Menu */}
-      <div id="sidebar-menu" className="mt-10">
-        <ul id="menu-list" className="space-y-3">
-          <li>
-            <NavLink id="menu-1" to="/" className={menuClass}>
-              <MdDashboard className="mr-4 text-xl" />
-              Dashboard
-            </NavLink>
-          </li>
-          <li>
-            <NavLink id="menu-2" to="/orders" className={menuClass}>
-              <AiOutlineUnorderedList className="mr-4 text-xl" />
-              Orders
-            </NavLink>
-          </li>
-          <li>
-            <NavLink id="menu-3" to="/customers" className={menuClass}>
-              <AiOutlineUser className="mr-4 text-xl" />
-              Customers
-            </NavLink>
-          </li>
-
-          <li>
-            <NavLink id="menu-4" to="/products" className={menuClass}>
-              <BiFoodMenu className="mr-4 text-xl" />
-              Products
-            </NavLink>
-          </li>
-          
-          <li>
-            <NavLink id="menu-4" to="/note" className={menuClass}>
-              <BiFoodMenu className="mr-4 text-xl" />
-              Note
-            </NavLink>
-          </li>
-
-          {/* <li>
-                        <NavLink to="/error-400" className={menuClass}>
-                            <span className="mr-4">⚠️</span>
-                            Error 400
-                        </NavLink>
-                      </li>
-
-                      <li>
-                        <NavLink to="/error-401" className={menuClass}>
-                            <span className="mr-4">🔒</span>
-                            Error 401
-                        </NavLink>
-                      </li>
-
-                      <li>
-                        <NavLink to="/error-403" className={menuClass}>
-                            <span className="mr-4">⛔</span>
-                            Error 403
-                        </NavLink>
-                      </li> */}
-        </ul>
-      </div>
-
-      {/* Footer */}
-      <div id="sidebar-footer" className="mt-auto">
+    <>
+      {/* Backdrop Mobile */}
+      {isOpen && (
         <div
-          id="footer-card"
-          className="bg-hijau px-4 py-2 rounded-md shadow-lg mb-10 flex items-center"
-        >
-          <div id="footer-text" className="text-white text-sm">
-            <span>Please organize your menu through button below!</span>
-            <div
-              id="add-menu-button"
-              className="flex justify-center items-center p-2 mt-3 bg-white rounded-md space-x-2"
+          onClick={onClose}
+          className="fixed inset-0 z-40 bg-hijau-tua/40 backdrop-blur-xs lg:hidden"
+        />
+      )}
+
+      <aside
+        id="sidebar"
+        className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col bg-white px-6 py-7 shadow-lg transition-transform duration-300 lg:static lg:translate-x-0 lg:shadow-xs lg:border-r lg:border-hijau-muda/40 ${
+          isOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
+        {/* Logo & Close Mobile */}
+        <div className="flex items-start justify-between">
+          <div id="sidebar-logo" className="flex flex-col">
+            <span
+              id="logo-title"
+              className="font-poppins-extrabold text-4xl tracking-tight text-hijau-tua"
             >
-              <span className="text-gray-600 flex items-center">Add Menu</span>
-            </div>
+              Sedap<b className="text-hijau">.</b>
+            </span>
+            <span className="mt-0.5 text-xs font-medium text-hijau-tua/45">
+              Restaurant & POS Admin
+            </span>
           </div>
-          <img
-            id="footer-avatar"
-            className="w-20 rounded-full"
-            src="https://cdn-icons-png.freepik.com/256/2632/2632833.png?semt=ais_white_label"
-          />
+
+          <button
+            onClick={onClose}
+            className="rounded-lg p-2 text-hijau-tua/45 hover:bg-hijau-muda/25 hover:text-hijau-tua/70 lg:hidden"
+            aria-label="Tutup menu"
+          >
+            <AiOutlineClose className="text-lg" />
+          </button>
         </div>
-        <span id="footer-brand" className="font-bold text-gray-400">
-          Sedap Restaurant Admin Dashboard
-        </span>
-        <p id="footer-copyright" className="font-light text-gray-400">
-          &copy; 2025 All Right Reserved
-        </p>
-      </div>
-    </div>
+
+        {/* Navigation Links */}
+        <nav id="sidebar-menu" className="mt-8 flex-1">
+          <p className="px-4 mb-2 text-[11px] font-semibold uppercase tracking-wider text-hijau-tua/45">
+            Menu Utama
+          </p>
+          <ul className="space-y-1.5">
+            <li>
+              <NavLink to="/" end onClick={onClose} className={menuClass}>
+                <span className="flex items-center gap-3.5">
+                  <MdDashboard className="text-xl" />
+                  Dashboard
+                </span>
+              </NavLink>
+            </li>
+
+            <li>
+              <NavLink to="/orders" onClick={onClose} className={menuClass}>
+                <span className="flex items-center gap-3.5">
+                  <AiOutlineUnorderedList className="text-xl" />
+                  Pesanan & Kasir
+                </span>
+                {activeOrdersCount > 0 && (
+                  <span className="rounded-full bg-hijau-muda/50 px-2.5 py-0.5 text-xs font-bold text-hijau-tua">
+                    {activeOrdersCount}
+                  </span>
+                )}
+              </NavLink>
+            </li>
+
+            <li>
+              <NavLink to="/products" onClick={onClose} className={menuClass}>
+                <span className="flex items-center gap-3.5">
+                  <BiFoodMenu className="text-xl" />
+                  Katalog Menu
+                </span>
+                {outOfStockCount > 0 && (
+                  <span
+                    title={`${outOfStockCount} menu habis`}
+                    className="rounded-full bg-hijau-tua/10 px-2 py-0.5 text-[11px] font-semibold text-hijau-tua"
+                  >
+                    {outOfStockCount} habis
+                  </span>
+                )}
+              </NavLink>
+            </li>
+
+            <li>
+              <NavLink to="/customers" onClick={onClose} className={menuClass}>
+                <span className="flex items-center gap-3.5">
+                  <AiOutlineUser className="text-xl" />
+                  Pelanggan
+                </span>
+              </NavLink>
+            </li>
+
+            <li>
+              <NavLink to="/notes" onClick={onClose} className={menuClass}>
+                <span className="flex items-center gap-3.5">
+                  <MdOutlineStickyNote2 className="text-xl" />
+                  Catatan Dapur
+                </span>
+                {urgentNotesCount > 0 && (
+                  <span className="rounded-full bg-hijau-muda/40 px-2.5 py-0.5 text-xs font-bold text-hijau-tua">
+                    {urgentNotesCount}
+                  </span>
+                )}
+              </NavLink>
+            </li>
+          </ul>
+        </nav>
+
+        {/* Bottom CTA Card */}
+        <div id="sidebar-footer" className="mt-6 pt-4 border-t border-hijau-muda/40">
+          <div className="relative overflow-hidden rounded-2xl bg-hijau-tua p-4 text-white shadow-md mb-5">
+            <p className="text-xs leading-relaxed font-medium text-krem">
+              Kelola menu baru, harga, dan ketersediaan porsi dapur dengan cepat.
+            </p>
+            <button
+              type="button"
+              onClick={handleQuickAddMenu}
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-krem px-3 py-2 text-xs font-bold text-hijau-tua shadow-xs hover:bg-hijau-muda transition cursor-pointer"
+            >
+              <AiOutlinePlus className="text-sm" />
+              Tambah Menu Baru
+            </button>
+          </div>
+
+          <div className="px-1">
+            <p className="text-xs font-bold text-hijau-tua/60">
+              Sedap Restaurant Management
+            </p>
+            <p className="text-[11px] text-hijau-tua/45 mt-0.5">
+              &copy; {new Date().getFullYear()} Sedap Culinary Group
+            </p>
+          </div>
+        </div>
+      </aside>
+    </>
   );
 }
